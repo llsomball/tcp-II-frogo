@@ -3,7 +3,7 @@ using UnityEngine;
 public class Characters : MonoBehaviour
 {
     [Tooltip("Atributos")]
-    [SerializeField] protected int life;
+    [SerializeField] public int life;
     [SerializeField] protected int attackDamage;
     [SerializeField] protected float speed;
     [SerializeField] protected float jumpForce;

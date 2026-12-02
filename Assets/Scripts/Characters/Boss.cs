@@ -18,13 +18,17 @@ public class Boss : Enemy
     [Header("Jump Attack")]
     [SerializeField] private GameObject shockwavePrefab;
     private GameObject jumpWarning;
-    [SerializeField] private float jumpForce = 10f;
     [SerializeField] private float jumpDuration = 1.5f;
     [SerializeField] private int maxJumps = 3;
     [SerializeField] private int currentJumps;
     [SerializeField] private float stunDuration = 3f;
     [SerializeField] private float jumpWarningTime = 1f;
     private bool hasLanded;
+
+    [Header("Counter Attack")]
+    [SerializeField] private GameObject counterAttackHitbox;
+    [SerializeField] private float counterPreparationTime = 0.5f;
+    [SerializeField] private float counterHitDuration = 0.2f;
     public enum BossState
     {
         Idle,
@@ -57,6 +61,9 @@ public class Boss : Enemy
 
     private void ChooseAttack()
     {
+        if (currentState != BossState.Idle || isExecutingAttack)
+            return;
+
         int attack = Random.Range(0, 2);
 
         switch (attack)
@@ -92,6 +99,13 @@ public class Boss : Enemy
                 break;
 
             case BossState.CounterAttack:
+
+                if (!isExecutingAttack)
+                {
+                    isExecutingAttack = true;
+                    StartCoroutine(CounterAttackRoutine());
+                }
+
                 break;
 
             case BossState.JumpAttack:
@@ -111,6 +125,59 @@ public class Boss : Enemy
             case BossState.Dead:
                 break;
         }
+    }
+
+    protected override void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Attack_Player"))
+            return;
+
+        if (currentState == BossState.Stunned)
+        {
+            TakeDamage(1);
+        }
+        else if (currentState != BossState.Stunned)
+        {
+            StopAllCoroutines();
+
+            isWaiting = false;
+            isExecutingAttack = false;
+
+            rb.linearVelocity = Vector3.zero;
+
+            currentState = BossState.CounterAttack;
+        }
+    }
+
+    private IEnumerator CounterAttackRoutine()
+    {
+        rb.linearVelocity = Vector3.zero;
+
+        if (player != null)
+        {
+            Vector3 direction = player.position - transform.position;
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude > 0.01f)
+            {
+                transform.rotation = Quaternion.LookRotation(direction);
+            }
+        }
+
+        yield return new WaitForSeconds(counterPreparationTime);
+
+        CounterAttackBoss hitbox = counterAttackHitbox.GetComponent<CounterAttackBoss>();
+
+        hitbox.ResetHit();
+        counterAttackHitbox.SetActive(true);
+        Debug.Log("CounterAttack");
+
+        yield return new WaitForSeconds(counterHitDuration);
+
+        counterAttackHitbox.SetActive(false);
+
+        isExecutingAttack = false;
+        currentState = BossState.Idle;
     }
 
     private void CreateJumpWarning(Vector3 targetPosition)
@@ -160,14 +227,11 @@ public class Boss : Enemy
         yield return new WaitForSeconds(timeForAttacks);
 
         isWaiting = false;
-        ChooseAttack();
-    }
 
-    private IEnumerator AttackCooldown()
-    {
-        yield return new WaitForSeconds(timeForAttacks);
-
-        ChooseAttack();
+        if (currentState == BossState.Idle && !isExecutingAttack)
+        {
+            ChooseAttack();
+        }
     }
     private IEnumerator AttackWithBoxes()
     {

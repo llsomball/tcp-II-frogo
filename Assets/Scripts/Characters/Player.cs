@@ -11,6 +11,9 @@ public class Player : Characters
     [SerializeField] Transform cameraPos;
     [SerializeField] GameObject AttackPlayer;
     [SerializeField] OnGroundCheck groundCheck;
+    private bool isBeingKnockedBack;
+    [SerializeField] Restart restart;
+    [SerializeField] GameObject restartScreen;
 
 
     protected override void Awake()
@@ -18,6 +21,7 @@ public class Player : Characters
         base.Awake();
         AttackPlayer.SetActive(false);
         groundCheck = GetComponent<OnGroundCheck>();
+        restart = FindAnyObjectByType<Restart>();
     }
 
     protected override void Update()
@@ -29,18 +33,23 @@ public class Player : Characters
     protected override void Walk()
     {
         base.Walk();
-        //Teclas de movimentação
+
+        if (isBeingKnockedBack)
+            return;
+
+        if (!canWalk)
+        {
+            return;
+        }
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        //Localiza a posição da camera 
         Vector3 forward = cameraPos.forward.normalized;
         Vector3 right = cameraPos.right.normalized;
 
         forward.y = 0;
         right.y = 0;
 
-        //Adapta a movimentação do Player a direção que a camera esta olhando
         Vector3 direction = forward * vertical + right * horizontal;
 
 
@@ -79,7 +88,6 @@ public class Player : Characters
     private IEnumerator AttackCourtine()
     {
         canAttack = false;
-        Debug.Log("Ataque");
         yield return new WaitForSeconds(attackTime);
 
         AttackPlayer.SetActive(false);
@@ -89,7 +97,45 @@ public class Player : Characters
     public void ReceiveAttack(int damage, Vector3 direction, float force)
     {
         TakeDamage(damage);
-        ApplyKnockback(direction, force);
+
+        StopCoroutine(nameof(KnockbackCoroutine));
+
+        StartCoroutine(KnockbackCoroutine(direction, force));
+
+        if (life <= 0)
+        {
+            restartScreen.SetActive(true);
+            restart.RestartLevel();
+        }
+    }
+
+    private IEnumerator KnockbackCoroutine(Vector3 direction, float force)
+    {
+        isBeingKnockedBack = true;
+
+        direction.y = 0f;
+        direction.Normalize();
+
+        float duration = 0.15f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            rb.AddForce(direction * force, ForceMode.Force);
+
+            elapsed += Time.fixedDeltaTime;
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        isBeingKnockedBack = false;
+    }
+
+    private IEnumerator KnockbackCoroutine()
+    {
+        yield return new WaitForSeconds(0.35f);
+
+        isBeingKnockedBack = false;
     }
 
     private void OnCollisionEnter(Collision collision)

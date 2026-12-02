@@ -8,7 +8,6 @@ public class OnGroundCheck : MonoBehaviour
     {
         if (other.CompareTag("Ground"))
         {
-            Debug.Log("Entrou");
             onGround = true;
         }
     }
@@ -17,7 +16,6 @@ public class OnGroundCheck : MonoBehaviour
     {
         if (other.CompareTag("Ground"))
         {
-            Debug.Log("Saiu");
             onGround = false;
         }
     }

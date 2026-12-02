@@ -28,6 +28,11 @@ public class BossBox : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            Player player = GetComponent<Player>();
+            if (player != null)
+            {
+                player.TakeDamage(1);
+            }
             Destroy(warningCircle);
             Destroy(gameObject);
         }

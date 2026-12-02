@@ -18,4 +18,4 @@ public class EnemyMovement : MonoBehaviour
     private float waitTimer;
 
 
-    trabalhando ainda
+}
