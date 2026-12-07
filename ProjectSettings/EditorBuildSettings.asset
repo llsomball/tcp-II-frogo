@@ -14,8 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FirstLevel.unity
     guid: 675a38af2b10114469b5d1f9489abffa
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/A.unity
     guid: 269285bc223ef7049a0a31cbdf319a50
+  - enabled: 1
+    path: Assets/Scenes/BossFight.unity
+    guid: 1f7e73cdac273274db70a30a5b26f115
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
