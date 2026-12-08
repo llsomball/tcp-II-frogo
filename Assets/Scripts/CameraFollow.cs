@@ -6,6 +6,10 @@ public class CameraFollow : MonoBehaviour
 
     public float mouseSensitivity = 4f;
 
+    public float cameraDistance = 5f;
+    public float cameraHeight = 3f;
+    public float cameraRadius = 0.2f;
+
     private float rotationX = 0f;
     private float rotationY = 0f;
 
@@ -25,7 +29,22 @@ public class CameraFollow : MonoBehaviour
 
         rotationX = Mathf.Clamp(rotationX, -30f, 60f);
 
-        transform.position = player.position + Quaternion.Euler(rotationX, rotationY, 0f) * new Vector3(0f, 3f, -5f);
+        Vector3 targetPosition = player.position + Vector3.up * cameraHeight;
+
+        Quaternion rotation = Quaternion.Euler(rotationX, rotationY, 0f);
+
+        Vector3 direction = rotation * Vector3.back;
+
+        Vector3 desiredPosition = targetPosition + direction * cameraDistance;
+
+        RaycastHit hit;
+
+        if (Physics.SphereCast(targetPosition, cameraRadius, direction, out hit, cameraDistance))
+        {
+            desiredPosition = targetPosition + direction * (hit.distance - cameraRadius);
+        }
+
+        transform.position = desiredPosition;
 
         transform.LookAt(player.position + Vector3.up * 1.5f);
     }

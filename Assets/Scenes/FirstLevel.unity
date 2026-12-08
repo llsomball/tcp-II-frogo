@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &80701860
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 80701862}
+  - component: {fileID: 80701861}
+  m_Layer: 0
+  m_Name: Death
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &80701861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80701860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2533ebb7fb30e942987392d4062e61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  player: {fileID: 1192108652}
+--- !u!4 &80701862
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80701860}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.49294, y: 2.91454, z: 18.87508}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,7 +1365,7 @@ MonoBehaviour:
   pointB: {fileID: 1957545899}
   speed: 3
   waitTime: 4
-  detectionRadius: 14
+  detectionRadius: 20
   attackDamage: 1
   attackCooldown: 2
   knockbackForce: 5
@@ -1541,6 +1586,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1192108652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7707011217032176470, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
+  m_PrefabInstance: {fileID: 1728916039}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1248662872
 GameObject:
   m_ObjectHideFlags: 0
@@ -1662,7 +1712,7 @@ MonoBehaviour:
   pointB: {fileID: 513428546}
   speed: 3
   waitTime: 4
-  detectionRadius: 14
+  detectionRadius: 20
   attackDamage: 1
   attackCooldown: 2
   knockbackForce: 5
@@ -2215,7 +2265,7 @@ Transform:
   m_GameObject: {fileID: 1628426662}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -102.63, y: 8.47, z: -9.96}
+  m_LocalPosition: {x: -104.59, y: 8.47, z: -7.46}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2339,7 +2389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 985068950496019941, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.3
+      value: -9.3
       objectReference: {fileID: 0}
     - target: {fileID: 2671374715206697948, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: restart
@@ -2355,15 +2405,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8976268502047830899, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8976268502047830899, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8976268502047830899, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8976268502047830899, guid: 88226083aafc9be4da5d07a0a9ed1607, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3276,7 +3326,7 @@ Transform:
   m_GameObject: {fileID: 2040099669}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34.58, y: 10.22, z: 10.2}
+  m_LocalPosition: {x: 33.38, y: 10.22, z: 5.98}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3390,3 +3440,4 @@ SceneRoots:
   - {fileID: 356630019}
   - {fileID: 378966885}
   - {fileID: 1480076760}
+  - {fileID: 80701862}
