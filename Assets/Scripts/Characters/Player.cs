@@ -14,6 +14,7 @@ public class Player : Characters
     private bool isBeingKnockedBack;
     [SerializeField] Restart restart;
     [SerializeField] GameObject restartScreen;
+    [SerializeField] Animator animator;
 
 
     protected override void Awake()
@@ -22,6 +23,7 @@ public class Player : Characters
         AttackPlayer.SetActive(false);
         groundCheck = GetComponent<OnGroundCheck>();
         restart = FindAnyObjectByType<Restart>();
+        animator = GetComponent<Animator>();
     }
 
     protected override void Update()
@@ -56,6 +58,16 @@ public class Player : Characters
         Vector3 velocity = direction.normalized * speed;
 
         rb.linearVelocity = new Vector3(velocity.x,rb.linearVelocity.y,velocity.z);
+
+        if ((rb.linearVelocity.x < 0) || (rb.linearVelocity.z < 0))
+        {
+            animator.SetBool("IsWalking",true);
+        }
+        if ((rb.linearVelocity.x <= 0) || (rb.linearVelocity.z <= 0))
+        {
+            animator.SetBool("IsWalking", false);
+        }
+
     }
     private void CheckControllers()
     {
@@ -104,6 +116,10 @@ public class Player : Characters
 
         if (life <= 0)
         {
+            animator.SetBool("IsWalking", false);
+            animator.SetBool("IsAttacking", false);
+            animator.SetBool("IsJumping", false);
+            animator.SetBool("IsDead", true);
             restartScreen.SetActive(true);
             restart.RestartLevel();
         }
