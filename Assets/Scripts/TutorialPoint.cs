@@ -19,12 +19,14 @@ public class TutorialPoint : MonoBehaviour
 
     private IEnumerator ChangeTutorial()
     {
+        yield return new WaitForSeconds(1f);
+
         tutorial1.SetActive(false);
 
-        //gameObject.SetActive(false);
-
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
 
         tutorial2.SetActive(true);
+
+        gameObject.SetActive(false);
     }
 }
