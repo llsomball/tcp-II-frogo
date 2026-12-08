@@ -8,7 +8,7 @@ public class TutorialPoint : MonoBehaviour
 
     private bool jaAtivou = false;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) 
     {
         if (other.CompareTag("Player") && !jaAtivou)
         {
